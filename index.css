@@ -123,6 +123,17 @@ img[src*="arrow.png"] {
     z-index: 10;
 }
 
+.navbar .nav-brand {
+    margin-right: 48px;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.navbar .nav-brand:hover {
+    color: var(--accent);
+}
+
 .hoverarea {
     display: flex;
     justify-content: center;
@@ -382,6 +393,7 @@ img[src*="arrow.png"] {
 
 /* ---------- About ---------- */
 .about {
+    margin-bottom: 24px;
     display: flex;
     gap: 40px;
     align-items: center;
@@ -1163,6 +1175,13 @@ a.tech-tile:hover span.tech-name {
 
 .hide-button {
     display: none;
+}
+
+/* Not enough room for the name next to the menu. */
+@media (max-width: 1020px) {
+    .navbar .nav-brand {
+        display: none;
+    }
 }
 
 /* ---------- Mobile ---------- */

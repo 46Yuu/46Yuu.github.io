@@ -1,4 +1,4 @@
-// Applies the saved theme before first paint and adds a light/dark toggle to the navbar.
+// Applies the saved theme before first paint, then adds the name and a light/dark toggle to the navbar.
 (function () {
     const root = document.documentElement;
     let saved = null;
@@ -14,6 +14,13 @@
         const navbar = document.querySelector('.navbar');
         if (!navbar) return;
         const isFr = root.lang === 'fr';
+
+        const brand = document.createElement('a');
+        brand.className = 'nav-brand';
+        brand.href = 'index.html';
+        brand.textContent = 'Henri Tran';
+        navbar.prepend(brand);
+
         const button = document.createElement('button');
         button.className = 'theme-toggle';
         button.type = 'button';
