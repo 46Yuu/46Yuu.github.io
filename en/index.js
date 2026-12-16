@@ -1,11 +1,3 @@
-document.getElementById('Name').addEventListener('mouseover', function() {
-    this.textContent = '46Yuu';
-});
-
-document.getElementById('Name').addEventListener('mouseout', function() {
-    this.textContent = 'Henri Tran';
-});
-
 document.querySelectorAll('.hoverarea').forEach(box => {
     const link = box.querySelector('a');
     box.addEventListener('click', () => {
