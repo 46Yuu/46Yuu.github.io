@@ -356,6 +356,15 @@ img[src*="arrow.png"] {
     padding-bottom: 20px;
 }
 
+/* Some pages nest the link groups: keep every button on the same line. */
+.content-links .content-links {
+    display: contents;
+}
+
+.content-links > a {
+    display: flex;
+}
+
 /* Technology logos on project pages */
 .content > .content-links {
     padding-right: 16px;
@@ -444,26 +453,6 @@ img[src*="arrow.png"] {
     color: var(--accent);
 }
 
-.callout {
-    display: inline-block;
-    padding: 14px 18px;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    border-left: 4px solid var(--accent);
-}
-
-.callout-title {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 700;
-}
-
-.callout-sub {
-    margin: 4px 0 0;
-    font-size: 15px;
-    color: var(--text-muted);
-}
-
 .about-actions {
     display: flex;
     gap: 12px;
@@ -544,6 +533,21 @@ img[src*="arrow.png"] {
     color: var(--text-muted);
 }
 
+/* ---------- Contact button at the bottom of project pages ---------- */
+.contact-cta {
+    margin: 10px 16px 90px;
+    text-align: center;
+}
+
+.contact-cta .button {
+    padding: 14px 32px;
+    font-size: 18px;
+}
+
+.contents:has(+ .contact-cta) {
+    margin-bottom: 30px;
+}
+
 /* ---------- Tech stack ---------- */
 .content-vertical {
     display: flex;
@@ -584,6 +588,7 @@ img[src*="arrow.png"] {
 }
 
 .tech-tile {
+    text-align: center;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -606,6 +611,23 @@ img[src*="arrow.png"] {
     border: 1px solid var(--tile-border);
     border-radius: 16px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Main technologies */
+.tech-tile.featured img {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 18px var(--accent);
+}
+
+/* This logo file has wide empty margins. */
+.tech-tile.featured img[src*="csharp"] {
+    padding: 2px !important;
+}
+
+.tech-tile.featured .tech-name {
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 700;
 }
 
 a.tech-tile:hover img,
@@ -1305,10 +1327,6 @@ a.tech-tile:hover span.tech-name {
 
     .about-role {
         font-size: 28px;
-    }
-
-    .callout {
-        text-align: left;
     }
 
     .about-actions {

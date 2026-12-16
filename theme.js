@@ -1,4 +1,5 @@
-// Applies the saved theme before first paint, then adds the name and a light/dark toggle to the navbar.
+// Applies the saved theme before first paint, then adds the name and a light/dark toggle
+// to the navbar, and a contact button at the bottom of project pages.
 (function () {
     const root = document.documentElement;
     let saved = null;
@@ -48,5 +49,18 @@
         render();
         const languageSwitch = navbar.querySelector('.language-switch');
         navbar.insertBefore(button, languageSwitch);
+
+        // Project pages only (project1.html, project2.html...).
+        const content = document.querySelector('.contents');
+        if (content && /\/project\d+(\.html)?$/.test(location.pathname)) {
+            const cta = document.createElement('div');
+            cta.className = 'contact-cta';
+            const link = document.createElement('a');
+            link.className = 'button primary';
+            link.href = 'contact.html';
+            link.textContent = isFr ? 'Contactez-moi' : 'Contact me';
+            cta.append(link);
+            content.after(cta);
+        }
     });
 })();
