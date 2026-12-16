@@ -126,7 +126,7 @@ img[src*="arrow.png"] {
 /* Pinned to the left edge, outside the centered menu. */
 .navbar .nav-brand {
     position: absolute;
-    left: 32px;
+    left: max(32px, calc((100% - 1000px) / 4));
     font-size: 20px;
     font-weight: 700;
     white-space: nowrap;
